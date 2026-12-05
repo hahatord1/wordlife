@@ -28,6 +28,6 @@ public class WordPlasmoAddon implements AddonInitializer {
 
     @EventSubscribe
     public void onSpeak(PlayerSpeakEvent event) {
-        WordEvents.recordVoice(event.getPlayer().getUuid());
+        WordEvents.recordVoice(event.getPlayer().getInstance().getUuid());
     }
 }
