@@ -1,0 +1,26 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "All rights reserved"
+
+[[mods]]
+modId = "wordlife"
+version = "1.0.0"
+displayName = "Word Life"
+description = '''
+Every word you say costs you a word. Run out of words and you die.
+Words slowly regenerate over time. Respawning restores them to full.
+'''
+
+[[dependencies.wordlife]]
+modId = "forge"
+mandatory = true
+versionRange = "[47,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.wordlife]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1,1.21)"
+ordering = "NONE"
+side = "BOTH"
