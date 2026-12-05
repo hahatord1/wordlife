@@ -7,6 +7,7 @@ import su.plo.voice.api.addon.InjectPlasmoVoice;
 import su.plo.voice.api.addon.annotation.Addon;
 import su.plo.voice.api.event.EventSubscribe;
 import su.plo.voice.api.server.PlasmoVoiceServer;
+import su.plo.voice.api.server.event.audio.capture.PlayerServerActivationEvent;
 import su.plo.voice.api.server.event.audio.source.PlayerSpeakEvent;
 
 import java.util.Set;
@@ -34,6 +35,15 @@ public class WordPlasmoAddon implements AddonInitializer {
 
     @Override
     public void onAddonShutdown() {
+    }
+
+    @EventSubscribe
+    public void onActivation(PlayerServerActivationEvent event) {
+        UUID id = event.getPlayer().getInstance().getUuid();
+        if (LOGGED_SPEAKERS.add(id)) {
+            LOGGER.info("[wordlife] first Plasmo Voice activation from {}", id);
+        }
+        WordEvents.recordVoice(id);
     }
 
     @EventSubscribe
