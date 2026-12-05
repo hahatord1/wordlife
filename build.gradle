@@ -17,6 +17,7 @@ minecraft {
 
 repositories {
     maven { url 'https://maven.minecraftforge.net/' }
+    maven { url 'https://repo.plasmoverse.com/releases' }
     exclusiveContent {
         forRepository {
             maven {
@@ -34,6 +35,8 @@ dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.4.28'
     // Simple Voice Chat 2.6.20 for Forge 1.20.1 (compile-only; the player installs it separately)
     compileOnly 'maven.modrinth:9eGKb6K1:OSpqxBWh'
+    // Plasmo Voice 2.1.17 server API (compile-only; the player installs Plasmo Voice separately)
+    compileOnly 'su.plo.voice.api:server:2.1.17'
 }
 
 jar {
