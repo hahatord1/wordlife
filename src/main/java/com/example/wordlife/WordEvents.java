@@ -55,7 +55,7 @@ public final class WordEvents {
     @SubscribeEvent
     public static void onChat(ServerChatEvent event) {
         ServerPlayer player = event.getPlayer();
-        int spoken = countWords(event.getMessage());
+        int spoken = countWords(event.getRawText());
         if (spoken == 0) {
             return;
         }
