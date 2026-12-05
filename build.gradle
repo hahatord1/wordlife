@@ -17,10 +17,23 @@ minecraft {
 
 repositories {
     maven { url 'https://maven.minecraftforge.net/' }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter {
+            includeGroup 'maven.modrinth'
+        }
+    }
 }
 
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.4.28'
+    // Simple Voice Chat 2.6.20 for Forge 1.20.1 (compile-only; the player installs it separately)
+    compileOnly 'maven.modrinth:9eGKb6K1:OSpqxBWh'
 }
 
 jar {

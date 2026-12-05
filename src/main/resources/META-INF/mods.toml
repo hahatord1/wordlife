@@ -19,6 +19,13 @@ ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.wordlife]]
+modId = "voicechat"
+mandatory = false
+versionRange = "[2.6,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.wordlife]]
 modId = "minecraft"
 mandatory = true
 versionRange = "[1.20.1,1.21)"
