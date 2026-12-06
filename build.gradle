@@ -1,0 +1,68 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version "${moddev_version}"
+}
+
+version = mod_version
+group = 'com.example.wordslimited'
+base {
+    archivesName = mod_id
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+
+repositories {
+    maven { url = 'https://maven.maxhenkel.de/repository/public' } // Simple Voice Chat API
+    mavenCentral()
+}
+
+neoForge {
+    version = neo_version
+
+    runs {
+        client {
+            client()
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+// Libraries that are NOT provided by Minecraft/NeoForge/Simple Voice Chat.
+// They are compiled against and then copied into the final jar ("shaded").
+configurations {
+    shade
+    compileOnly.extendsFrom shade
+}
+
+dependencies {
+    // Provided at runtime by the Simple Voice Chat mod, so compile-only here.
+    compileOnly "de.maxhenkel.voicechat:voicechat-api:${voicechat_api_version}"
+
+    shade "com.alphacephei:vosk:${vosk_version}"
+    shade "net.java.dev.jna:jna:${jna_version}"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    from {
+        configurations.shade.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', 'META-INF/versions/**'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest {
+        attributes 'Specification-Title': mod_id
+        attributes 'Specification-Version': mod_version
+        attributes 'Implementation-Version': mod_version
+    }
+}

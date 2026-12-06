@@ -1,0 +1,33 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "wordslimited"
+version = "1.0.0"
+displayName = "Words Limited"
+description = '''
+Minecraft, but WORDS are LIMITED. Every word you say through your microphone
+(via Simple Voice Chat) is subtracted from a floating WORDS counter above your head.
+'''
+
+[[dependencies.wordslimited]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.8,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.wordslimited]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.8,1.21.9)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.wordslimited]]
+modId = "voicechat"
+type = "required"
+versionRange = "[2.6,)"
+ordering = "AFTER"
+side = "BOTH"
